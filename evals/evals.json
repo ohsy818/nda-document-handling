@@ -1,0 +1,29 @@
+{
+  "skill_name": "nda-document-handling",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "다음 NDA 문서의 검토를 해줘. 파일: knowledge/localhost/NDA/3ca0fe8c-4e2a-414c-b233-f3ac096292b3.docx\n전체 15개 항목 체크리스트에 따라 검토하고, 누락된 조항과 문제 있는 조항을 식별해줘.",
+      "expected_output": "15개 규칙에 대한 검토 보고서, 상위 3개 우선순위 액션 항목, 협상 가이드",
+      "files": ["knowledge/localhost/NDA/3ca0fe8c-4e2a-414c-b233-f3ac096292b3.docx"],
+      "assertions": [
+        "독립개발 예외 조항 (Rule 2)에 대한 검토가 포함되어야 함",
+        "책임 한도 조항 (Rule 5)이 누락되었거나 부적절하면 HIGH severity로 표기되어야 함",
+        "구속력 없음 조항 (Rule 13)이 누락되었으면 반드시 표기되어야 함",
+        "적용 법률 조항 (Rule 8)이 상대방 우위로偏向되었으면 플래그되어야 함"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "이 NDA 문서를 분석해줘. 파일: knowledge/localhost/NDA/02d818af-43c5-4dc2-b1ba-4b731cae4439.docx\n양자 NDA인지 단방 NDA인지 먼저 분류하고, 정보 흐름의 불균형이 있는지 판단해줘. 15개 체크리스트를 적용한 검토 보고서를 생성해.",
+      "expected_output": "NDA 유형 분류, 정보흐름 불균형 평가, 15개 규칙 체크리스트 결과, 협상 전략 제안",
+      "files": ["knowledge/localhost/NDA/02d818af-43c5-4dc2-b1ba-4b731cae4439.docx"],
+      "assertions": [
+        "NDA 유형 (单方/相互)이 명시적으로 분류되어야 함",
+        "Rule 12 (Mutual NDA imbalance)에 대한 평가가 포함되어야 함",
+        "비밀유지 기간 (Rule 3)이 시장 기준(3년)과 비교되어야 함",
+        "구두 공개에 대한 fallback이 포함되었는지 검토되어야 함 (Rule 15)"
+      ]
+    }
+  ]
+}
